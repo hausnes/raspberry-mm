@@ -1,6 +1,6 @@
 # Temperaturmåling med Arduino MKR NB 1500
 
-Eit opplegg i fire delar for **Teknologi og forskingslære 1**. Elevane set opp ein temperatursensor, lærer å tolke måledata frå CSV-filer, loggar sine eigne målingar, og sender til slutt målingane over mobilnettet.
+Eit opplegg i fem delar for **Teknologi og forskingslære 1**. Elevane set opp ein temperatursensor, lærer å tolke måledata frå CSV-filer, loggar sine eigne målingar, og sender til slutt målingane over mobilnettet.
 
 | Del | Innhald | Utstyr og programvare |
 |---|---|---|
@@ -8,6 +8,7 @@ Eit opplegg i fire delar for **Teknologi og forskingslære 1**. Elevane set opp 
 | [**Del 2: CSV-filer og tolking av data**](2-csv-og-dataanalyse/) | Kva er CSV, tidskodar (ISO 8601), skrive og lese CSV. Analyse av over to år med badetemperaturar frå Nordnes Sjøbad: frå enkle oppslag til rydding, døgnvariasjon og korrelasjon. 15 oppgåver med løysingsforslag. | VS Code, Python, Pandas, Matplotlib (Jupyter-notatbøker) |
 | [**Del 3: Logg eigne målingar til CSV**](3-logging-til-csv/) | Arduinoen lagrar målingane sjølv på SD-kort (MKR MEM Shield). Analyse av eigne data og forslag til forsøk. Bonus: send målingar over USB til eit Python-skript som lagrar dei i CSV. | Som del 1 og 2, + MKR MEM Shield og microSD-kort. Bonus: pyserial. |
 | [**Del 4: Send målingar over mobilnettet til ThingSpeak**](4-mobilnett-og-thingspeak/) | Kople Arduinoen til mobilnettet (NB-IoT/LTE-M), sende målingar til ThingSpeak og følgje grafen i nettlesaren. Hente dataa inn i Pandas, finne hol i dataa og døgnvariasjon. Datakvote, straum og tryggleik i IoT. | Som del 1, + antenne og SIM-kort (Telenor IoT). Valfritt: LiPo-batteri. Gratis ThingSpeak-konto. |
+| [**Del 5: Komplett loggar**](5-komplett-loggar/) | Alt i éi skisse: temperatur til SD-kort kvart minutt (backup), og til ThingSpeak kvart 5. minutt, og ekte tidspunkt frå mobilnettet. | Som del 3 og 4. |
 
 Del 1 kan brukast åleine. Del 2 kan òg brukast åleine (utan Arduino).
 

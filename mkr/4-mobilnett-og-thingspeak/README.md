@@ -200,4 +200,4 @@ Du kan òg laste ned CSV-fila manuelt: fana **Data Import / Export → Export re
 
 ---
 
-**Førre del:** [Del 3: Logg eigne målingar til CSV](../3-logging-til-csv/)
+**Førre del:** [Del 3: Logg eigne målingar til CSV](../3-logging-til-csv/) · **Neste del:** [Del 5: Komplett loggar](../5-komplett-loggar/)
