@@ -35,9 +35,10 @@ SIM-korta har abonnementet **Telenor IoT Sensor**, med berre **1 MB data** inklu
 - Arduino MKR NB 1500 med DS18B20 kopla som i [del 1](../1-oppsett-og-maling/) (DATA på **pinne 2**)
 - **Antenne** (følgjer med kortet)
 - **SIM-kort** (mikro-SIM) frå Telenor
-- **LiPo-batteri** (3,7 V, JST-plugg, helst 1500 mAh eller meir)
+- **USB-kabel** til datamaskina. Det er nok straum til å teste og sende.
+- *Valfritt:* **LiPo-batteri** (3,7 V, JST-plugg, helst 1500 mAh eller meir), viss Arduinoen skal stå utan PC
 
-> **Kvifor batteri?** Modemet trekkjer kortvarig meir straum enn ein USB-port kan gi når det sender. Utan batteri kan kortet starte på nytt midt i ei sending, eller aldri kome seg på nettet. Ha batteriet kopla til **og** USB-kabelen i: Då blir batteriet lada samtidig.
+> **Treng eg batteri?** Nei, USB frå datamaskina er nok i dei fleste tilfelle. Modemet trekkjer kortvarig mykje straum når det sender, så på ein svak USB-port (t.d. gjennom ein hub eller ein skjerm) kan kortet starte på nytt. Då hjelper det å kople til eit batteri i tillegg. Med både batteri og USB blir batteriet lada samtidig.
 
 ---
 
@@ -47,10 +48,10 @@ I Arduino IDE: **Library Manager** → søk etter `MKRNB` → installer **MKRNB*
 
 ## Steg 2: Set saman maskinvara
 
-1. **Ta ut straumen** (USB og batteri) før du set inn SIM-kortet.
+1. **Ta ut straumen** (USB, og batteri viss du har) før du set inn SIM-kortet.
 2. Skyv SIM-kortet inn i holdaren på undersida av kortet. Det skrå hjørnet skal peike same veg som teikninga på holdaren.
 3. Skru antenna på den vesle gullkontakten. Ho knepp på plass med eit lite klikk.
-4. Kople LiPo-batteriet til den kvite batterikontakten.
+4. *Valfritt:* Kople LiPo-batteriet til den kvite batterikontakten. **Sjekk polariteten først:** Den raude leidningen skal til `+` på kortet. Batteri frå ulike produsentar kan ha leidningane i motsett rekkjefølgje i pluggen, og då kan kortet bli øydelagt.
 5. Kople til USB-kabelen.
 
 ## Steg 3: Test mobilnettet
@@ -107,7 +108,7 @@ Den gule lampa lyser medan Arduinoen koplar seg til nettet.
 
 ### Når loggaren skal stå åleine
 
-Arduinoen treng ikkje PC. Køyr han på batteriet, eller på ein USB-lader med batteriet kopla til i tillegg. Modemet er på heile tida, så batteriet åleine held ikkje evig. Kor lenge det varer, avheng mellom anna av dekninga. Test det før du set i gang eit langt forsøk, eller bruk USB-lader med batteriet kopla til i tillegg.
+Arduinoen treng ikkje PC. Ein vanleg USB-lader (mobillader) fungerer like bra. Utan straumuttak kan du bruke ein powerbank eller eit LiPo-batteri. Modemet er på heile tida, så eit batteri held ikkje evig. Kor lenge det varer, avheng mellom anna av dekninga. Test det før du set i gang eit langt forsøk.
 
 ### Korleis fungerer sendinga?
 
@@ -175,11 +176,13 @@ Du kan òg laste ned CSV-fila manuelt: fana **Data Import / Export → Export re
 
 | Problem | Løysing |
 |---|---|
-| `Fekk ikkje kontakt med modemet` | Er batteriet kopla til? Prøv ein annan USB-kabel eller -port. |
+| `Fekk ikkje kontakt med modemet` | Modemet svarar ikkje i det heile, så SIM-kort og dekning spelar ingen rolle enno. Sjekk at **Tools → Board** er *Arduino MKR NB 1500*. Ta ut USB (og batteri) i 10 sekund, og prøv igjen. Prøv ein annan USB-kabel eller -port. Hjelper ikkje det, sjå neste rad. |
+| Ingenting skjer i `ChooseRadioAccessTechnology` eller andre MKRNB-eksempel | Dei står og ventar på svar frå modemet, utan å skrive noko. Same årsak som raden over. Test modemet direkte: **File → Examples → MKRNB → Tools → SerialSARAPassthrough**, last opp, opne Serial Monitor (115200 baud, *Both NL & CR*), vent 10 sekund og skriv `AT`. Svarar modemet `OK`, er det i orden. Kjem det ikkje noko svar, prøv eit anna MKR-kort. Fungerer det, er modemet på det første kortet øydelagt eller låst. |
+| Kortet startar på nytt med `Startar modemet ...` om og om igjen | For lite straum når modemet slår seg på. Kople USB-kabelen direkte i datamaskina (ikkje via hub eller skjerm), eller kople til eit lada LiPo-batteri i tillegg. |
 | Står lenge på `Koplar til mobilnettet ...` | Første gong kan det ta opptil 5 minutt. Sjekk at antenna sit godt, og prøv nærare eit vindauge. |
 | `Kom ikkje inn på mobilnettet` | Sit SIM-kortet rett veg? Er SIM-kortet aktivert (spør læraren)? Har SIM-kortet PIN-kode, må han inn i `PINKODE`. |
 | `Kom på mobilnettet, men fekk ikkje dataforbindelse` | Sjekk at `APN` er nøyaktig `telenor.iot`. |
-| Kortet startar på nytt av seg sjølv | For lite straum. Kople til LiPo-batteriet, og sjekk at det er lada. |
+| Kortet startar på nytt av seg sjølv | For lite straum. Prøv ein annan USB-port eller -lader, eller kople til eit lada LiPo-batteri i tillegg. |
 | Signalstyrke under 10 eller 99 | Dårleg dekning. Flytt loggaren, eller prøv nærare eit vindauge. |
 | Tilkoplinga tek lang tid kvar gong | Modemet prøver både LTE-M og NB-IoT. Køyr **File → Examples → MKRNB → Tools → ChooseRadioAccessTechnology**, opne Serial Monitor (115200 baud) og vel `0` (berre LTE-M). Prøv `1` (berre NB-IoT) viss det ikkje hjelper. Valet blir lagra i modemet. |
 | `ThingSpeak avviste målinga` | Feil skrivenøkkel (bruk **Write**, ikkje Read API Key), eller to sendingar med under 15 sekund imellom. |

@@ -10,7 +10,8 @@
 // Før du startar:
 //   - Skru antenna fast på MKR-kortet.
 //   - Set inn SIM-kortet (mikro-SIM) i holdaren under kortet.
-//   - Kople til LiPo-batteriet. Modemet trekkjer meir straum enn USB-porten kan gi.
+//   - USB frå datamaskina er nok straum. Startar kortet på nytt av seg sjølv,
+//     prøv ein annan USB-port, eller kople til eit LiPo-batteri i tillegg.
 //
 // Krev biblioteket "MKRNB" (installer via Library Manager).
 
@@ -38,7 +39,10 @@ void setup() {
     Serial.print("ICCID (SIM-kortet): ");
     Serial.println(modem.getICCID());
   } else {
-    Serial.println("Fekk ikkje kontakt med modemet. Er batteriet kopla til?");
+    // Svarar ikkje modemet, er det ingen vits i å prøve mobilnettet.
+    Serial.println("FEIL: Fekk ikkje kontakt med modemet. Er rett kort valt under Tools -> Board?");
+    Serial.println("Sjå feilsøkingstabellen i README.md.");
+    return;
   }
 
   Serial.println();

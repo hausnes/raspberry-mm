@@ -4,7 +4,7 @@
 // lagar ein graf du kan sjå i nettlesaren. Arduinoen treng altså inga klokke.
 //
 // Koplinga er den same som i del 1 (DATA på pinne 2, 4,7 kΩ mellom DATA og VCC).
-// I tillegg: antenne, SIM-kort og LiPo-batteri.
+// I tillegg: antenne og SIM-kort.
 //
 // Skrivenøkkelen (Write API Key) skriv du inn i fana arduino_secrets.h.
 //
