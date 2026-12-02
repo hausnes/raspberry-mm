@@ -256,4 +256,5 @@ KOLONNAR = ["temperatur_inne", "temperatur_ute"]
 
 ---
 
-**Førre del:** [Del 2: CSV-filer og tolking av data](../2-csv-og-dataanalyse/)
+**Førre del:** [Del 2: CSV-filer og tolking av data](../2-csv-og-dataanalyse/)  
+**Neste del:** [Del 4: Send målingar over mobilnettet til ThingSpeak](../4-mobilnett-og-thingspeak/)
