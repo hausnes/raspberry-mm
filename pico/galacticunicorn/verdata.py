@@ -2,9 +2,9 @@
 # Blir brukt av både veret.py og klokke.py - legg fila på Picoen saman med dei.
 import gc
 
-# Bergen sentrum (met.no vil ha maks 4 desimalar)
-LAT = 60.3913
-LON = 5.3221
+# Granvin kyrkje
+LAT = 60.5553
+LON = 6.7310
 
 YR_URL = "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat={}&lon={}".format(LAT, LON)
 
